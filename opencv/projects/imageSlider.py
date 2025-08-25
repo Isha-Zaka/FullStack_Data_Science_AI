@@ -1,5 +1,8 @@
 
 import cv2
+import os
+
+list_dir = os.listdir(r"/Downloads/logo-maker") 
 
 for name in list_dir:
     path = "/Downloads/logo-maker"

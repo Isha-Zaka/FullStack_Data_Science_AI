@@ -99,7 +99,7 @@ import os
 mylist = os.listdir(r"Downloads/logo-maker") 
 
 for name in mylist:
-    path = "/Users/ishaz/Downloads/logo-maker"
+    path = "/Downloads/logo-maker"
     imgs = path + "/" + name
     print(imgs)
 
@@ -116,3 +116,54 @@ for name in mylist:
     cv2.imshow("new images" , re_img)
     cv2.waitKey(2000)
 cv2.destroyAllWindows()
+
+
+
+
+
+# shape returns you width and height and channels - 3 elements
+# it tells you width and height of the image and also what color of the image is (rgb or grayscale)
+
+
+img = cv2.imread("/Downloads/logo-maker/bg image.jpg")
+img.shape
+
+
+
+w,h,c = img.shape
+w,h,c
+
+(3610, 5415, 3)
+
+# chanign the colors of the iamges into grayscale and real color(rgb) or alpha
+
+
+img  = cv2.imread(r"/Downloads/horse.jpg" , 1)   # 1 means original color
+re_img = cv2.resize(img, (700,700))
+cv2.imshow("original img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+img.shape
+(2334, 3502, 3)
+
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , 0)  # converting into gray scale
+re_img = cv2.resize(img, (300,300))
+cv2.imshow("horse img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+img.shape
+(2334, 3502)
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , -1)  
+re_img = cv2.resize(img, (700,700))
+cv2.imshow("alpha img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+

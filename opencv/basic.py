@@ -167,3 +167,75 @@ cv2.waitKey(1000)
 cv2.destroyAllWindows()
 
 
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , cv2.IMREAD_GRAYSCALE)  # converting into gray scale
+re_img = cv2.resize(img, (300,300))
+cv2.imshow("horse img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , cv2.IMREAD_COLOR)  # converting into gray scale
+re_img = cv2.resize(img, (300,300))
+cv2.imshow("horse img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , cv2.IMREAD_UNCHANGED)  # converting into gray scale
+re_img = cv2.resize(img, (300,300))
+cv2.imshow("horse img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg" , cv2.IMREAD_ANYCOLOR)  # converting into gray scale
+re_img = cv2.resize(img, (300,300))
+cv2.imshow("horse img" ,re_img)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+#########
+# Text over Image using cv2
+#########
+
+
+# putText (img, text, origin , fontFace, fontScale, color, thickness, lineType, bottomLeftOrigin(option))
+
+# org = origin => (X coordinate Value, Y Coordinate Value)
+
+# fontFace = Font style => different styles like Simplex, plain, duplex, Italic ==> All are used of Font Hershey 
+
+# fontScale => Size of Text => 
+
+# color => (BGR) In this, we have color in BGR(0,0,0) - any color range in from 0 to 255
+
+# thickness => it is the thickness of the font
+
+# lineType => this controls how the edges of the text (or any shape) are drawn. shapes can look sharper, smoother, or more sketch-like.
+ 
+# bottomLeftOrigin (Optional Parameter) => It tells if you want to start from bottom rather than top
+
+
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg") 
+re_img = cv2.resize(img, (700,700))
+
+txt = cv2.putText(img = re_img, text = "This is Horse",
+org = (50, 100),
+fontFace = cv2.FONT_HERSHEY_DUPLEX,
+fontScale = 3,
+color = (0,0,255),
+thickness = 3,
+lineType = cv2.LINE_4,
+bottomLeftOrigin = False )
+
+cv2.imshow("alpha img" ,txt)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+

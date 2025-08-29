@@ -239,3 +239,67 @@ cv2.imshow("alpha img" ,txt)
 cv2.waitKey(1000)
 cv2.destroyAllWindows()
 
+
+
+#with bottom left origin = True
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg") 
+re_img = cv2.resize(img, (700,700))
+
+txt = cv2.putText(img = re_img, text = "This is Horse",
+org = (50, 70),
+fontFace = cv2.FONT_HERSHEY_DUPLEX,
+fontScale = 3,
+color = (0,0,255),
+thickness = 3,
+lineType = cv2.LINE_8,
+bottomLeftOrigin = True )
+
+cv2.imshow("alpha img" ,txt)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+
+# showing Mirror Text on the image
+
+
+img  = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg") 
+re_img = cv2.resize(img, (700,700))
+
+txt = cv2.putText(img = re_img, text = "This is Horse",
+org = (50, 70),
+fontFace = cv2.FONT_HERSHEY_DUPLEX,
+fontScale = 3,
+color = (0,0,255),
+thickness = 3,
+lineType = cv2.LINE_8,
+bottomLeftOrigin = False )
+
+txt = cv2.putText(img = re_img, text = "This is Horse",
+org = (50, 90),
+fontFace = cv2.FONT_HERSHEY_DUPLEX,
+fontScale = 3,
+color = (0,0,255),
+thickness = 3,
+lineType = cv2.LINE_8,
+bottomLeftOrigin = True )
+
+cv2.imshow("alpha img" ,txt)
+cv2.waitKey(1000)
+cv2.destroyAllWindows()
+
+
+# showing image using pillow library (previously python image library)
+
+
+from PIL import Image
+import cv2
+
+img = Image.open("/Users/ishaz/Downloads/horse.jpg")
+
+
+img.size
+
+

@@ -303,3 +303,61 @@ img = Image.open("/Users/ishaz/Downloads/horse.jpg")
 img.size
 
 
+
+# Merging two images together
+
+
+import cv2
+
+
+img1 = cv2.imread(r"/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Downloads/elephant.jpeg")
+r_img1 = cv2.resize(img1, (700,700))
+r_img2 = cv2.resize(img2, (700,700))
+
+cv2.imshow("elephant" ,r_img2)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+img1 = cv2.imread(r"/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Downloads/elephant.jpeg")
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+newimg = cv2.addWeighted(r_img1, 1,r_img2, 1, 1 )
+
+cv2.imshow("elephant" ,newimg)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+
+img1 = cv2.imread(r"/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Downloads/elephant.jpeg")
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+newimg = cv2.addWeighted(r_img1, 0.5,r_img2, 1, 1 )
+
+cv2.imshow("elephant" ,newimg)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+#substracting the image
+
+
+
+img1 = cv2.imread(r"/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Downloads/elephant.jpeg")
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+newimg = cv2.subtract(r_img1,r_img2)
+
+cv2.imshow("elephant" ,newimg)
+cv2.waitKey(0)
+cv2.destroyAllWindows()

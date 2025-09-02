@@ -413,3 +413,90 @@ h = cv2.bitwise_not(r_img1)
 cv2.imshow("bitwise not" , h)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
+
+
+
+####   Image Pyramid
+
+
+img = cv2.imread("img3.jpg")
+print (img.shape)
+
+new = cv2.pyrDown(img)
+print(new.shape)
+
+
+cv2. imhow( "img name",img)   # the size was very large
+cv2. imshow ("img name", new) # it is half of the size of the original image
+cv2. waitkey(0)
+cv2.destroyAllWindows
+
+
+
+img = cv2.imread("img3.jpg")
+print (img.shape)
+
+new = cv2.pyrDown(img)   # it will convert the image into half size of original 
+print(new.shape)
+
+img_2nd = cv2.pyrDown(new)   # it will convert the image into half size of new image
+print(img_2nd.shape)
+
+img_3rd = cv2.pyrDown(img_2nd)   # it will convert the image into half size of img_2nd image
+print(img_3rd.shape)
+
+
+cv2. imhow( "img name", img)   # the size was very large
+cv2. imshow ("img name", new)
+cv2. imshow ("img name", img_2nd)
+cv2. imshow ("img name", img_3rd) # it will be very little size of the original image
+cv2. waitkey(0)
+cv2.destroyAllWindows
+
+
+
+
+
+
+
+####  Image Translation:
+
+#warpAffine is used to translate the iamge
+
+#cropping or hiding depends on the values in the array
+img = cv2. imread("img4.jpg" )
+img = cv2. resize (img, (500,500))
+
+print (img. shape)
+
+# if we flip these digits in m, warpAffine will do changes accordingly
+m = np. float32([[1,10,100], [10,11,50]1)
+new = cv2. warpAffine(img, m, (500,500))
+
+
+
+###    Background Substraction:
+
+
+org_v = cv2.VideoCapture(r"C: \Users\Desktop\opencv\New folder\New folder")
+sub_m = cv2. createBackgroundSubtractorMOG2 ()
+
+while True:
+   r, frame = org_v.read()
+     if r == True:
+        frame = cv2.resize(frame, (700,500))
+        sub_v = sub_m. apply(frame)
+        cv2. imshow("wscube_sub", sub_v)
+        cv2. imshow("wscube_org", frame)
+      if cv2.waitkey (25) & Oxff == ord("p"):
+        break
+      else:
+         break
+org_v.release()
+cv2.destroyAllWindows()
+
+
+
+
+
+

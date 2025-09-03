@@ -496,6 +496,72 @@ org_v.release()
 cv2.destroyAllWindows()
 
 
+#  Arithmetic Operations on Images
+
+ img1 = cv2.imread(r"/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Downloads/elephant.jpeg")
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+newimg = cv2.addWeighted(r_img1, 1,r_img2, 1, 1 )
+ # after img1, we are giving its aplha 1, then 2nd image and its aplha, then alpha for the final image
+
+cv2.imshow("elephant" ,newimg)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+# And Operator
+
+
+img1 = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Users/ishaz/Downloads/elephant.jpeg")
+
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+
+new = cv2.bitwise_and(r_img1 , r_img2)
+
+
+h = np.hstack((r_img1 , r_img2 , new))
+cv2.imshow("horizontal" , h)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+
+# Or operator
+
+
+img1 = cv2.imread(r"/Users/ishaz/Downloads/horse.jpg")
+img2 = cv2.imread(r"/Users/ishaz/Downloads/elephant.jpeg")
+
+r_img1 = cv2.resize(img1, (600,600))
+r_img2 = cv2.resize(img2, (600,600))
+
+new = cv2.bitwise_or(r_img1 , r_img2)
+
+h = np.hstack((r_img1 , r_img2 , new))
+cv2.imshow("horizontal" , h)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+# Not Operator
+
+img1 = cv2.imread(r"/Users/ishaz/Downloads/python-folder/python-11.png")
+
+r_img1 = cv2.resize(img1, (600,600))
+
+h = cv2.bitwise_not(r_img1)
+
+cv2.imshow("bitwise not" , h)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
 
 
 

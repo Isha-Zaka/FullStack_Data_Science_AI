@@ -62,3 +62,69 @@ cv2.destroyAllWindows
 
 # to reflect the borders of images
 img1 = cv2.copyMakeBorder(img, 20,20,20,20, cv2.BORDER_REFLECT)
+
+
+
+
+
+# playing a video
+
+
+ cap  =  cv2.VideoCapture("video from folder path")
+ 
+ while cap.isOpened():
+      r, frame  = cap.read()  # it returns two things - boolean, and frame
+      if r == True:
+            cv2.imshow("my video" , frame)
+            if cv2.waitKey(25) & 0xff == ord("p").  # passing 25 in waitkey tells about frames per second
+                break;
+       else:
+            break;
+            
+ cap.release()
+ cv2.destroyAllWindows() 
+
+
+
+# slow motion
+
+
+ cap  =  cv2.VideoCapture("video file")
+ 
+ while cap.isOpened():
+      rat, frame  = cap.read()  # it returns two things - boolean, and frame
+      frame = cv2.resize(frame, (500,500))
+      if rat == True:
+            cv2.imshow("my video" , frame)
+            if cv2.waitKey(5) & 0xff == ord("p").  # passing 5 means now its passing  all the frames in 5 seconds to complete 
+                break;
+       else:   # if frame is not coming, then we need to break the loop
+            break;
+            
+ cap.release()
+ cv2.destroyAllWindows() 
+
+
+
+# fast motion
+
+
+cap  =  cv2.VideoCapture("video file")
+ 
+ while cap.isOpened():
+      rat, frame  = cap.read()  # it returns two things - boolean, and frame
+      frame = cv2.resize(frame, (500,500))
+      if rat == True:
+            cv2.imshow("my video" , frame)
+            if cv2.waitKey(45) & 0xff == ord("p").  # passing 45 means it will increase the time of passign the frames
+                break;
+       else:   # if frame is not coming, then we need to break the loop
+            break;
+            
+ cap.release()
+ cv2.destroyAllWindows() 
+
+
+
+
+# Morphological Operations:

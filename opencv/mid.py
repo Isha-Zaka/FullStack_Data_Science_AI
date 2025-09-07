@@ -128,3 +128,54 @@ cap  =  cv2.VideoCapture("video file")
 
 
 # Morphological Operations:
+
+
+org_img = cv2.imread("img6. jpg")
+img = cv2.resize(org_img, (500,500))
+
+
+k = np.ones((15,15),пр.int8 )   # if you use(5,5) - it will remove half of the white chann
+
+op = cv2.morphologyEx(img, cv2.MORPH_OPEN, k, iterations = 1)
+
+cv2. imshow("ws" ,img)
+cv2. imshow ("ws1", op)
+cv2.waitkey(0)
+cv2.destroyAllWindows ()
+
+
+
+
+
+# same for closing using MORPH_CLOSE
+org_img = cv2.imread("img6. jpg")
+img = cv2.resize(org_img, (500,500))
+
+
+k = np.ones ((12,12),пр.int8 )
+c1 = cv2.morphologyE(img, cv2.MORPH_CLOSE,k,iterations = 1)
+
+cv2. imshow("ws" ,img)
+cv2. imshow ("ws1", c1)
+
+
+
+
+
+k = np.ones ((12,12),пр.int8 )
+c1 = cv2.morphologyE(img, cv2.MORPH_GRADIENT,k,iterations = 1)
+
+
+
+k = np.ones ((32,32),пр.int8 )
+c1 = cv2.morphologyE(img, cv2.MORPH_TOPHAT,k,iterations = 1)
+
+
+
+k = np.ones ((32,32),пр.int8 )
+c1 = cv2.morphologyE(img, cv2.MORPH_BLACKHAT,k,iterations = 1)
+
+
+
+
+

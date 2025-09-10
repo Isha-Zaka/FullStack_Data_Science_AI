@@ -179,3 +179,76 @@ c1 = cv2.morphologyE(img, cv2.MORPH_BLACKHAT,k,iterations = 1)
 
 
 
+org_img = cv2.imread("img6. jpg")
+img = cv2.resize(org_img, (500,500))
+
+
+m = np.ones ((15,15),np. int8 )
+
+ er = cv2. erode(img, m, iterations = 1)
+di = cv2.dilate(img,m, iterations = 1)
+
+cv2.imshow("ws", img)
+cv2. imshow("ws1", er)
+cv2. imshow ("ws2", di)
+cv2.waitKey(0)
+cv2.destroyAllWindows() 
+
+
+
+
+img = cv2.imread("img3.jpg")
+print (img.shape)
+
+new = cv2.pyrDown(img)
+print(new.shape)
+
+
+cv2. imhow( "img name",img)   # the size was very large
+cv2. imshow ("img name", new) # it is half of the size of the original image
+cv2. waitkey(0)
+cv2.destroyAllWindows
+
+
+
+
+
+img = cv2.imread("img3.jpg")
+print (img.shape)
+
+new = cv2.pyrDown(img)   # it will convert the image into half size of original 
+print(new.shape)
+
+img_2nd = cv2.pyrDown(new)   # it will convert the image into half size of new image
+print(img_2nd.shape)
+
+img_3rd = cv2.pyrDown(img_2nd)   # it will convert the image into half size of img_2nd image
+print(img_3rd.shape)
+
+
+cv2. imhow( "img name", img)   # the size was very large
+cv2. imshow ("img name", new)
+cv2. imshow ("img name", img_2nd)
+cv2. imshow ("img name", img_3rd) # it will be very little size of the original image
+cv2. waitkey(0)
+cv2.destroyAllWindows
+
+
+
+
+
+//warpAffine is used to translate the iamge
+
+// cropping or hiding depends on the values in the array
+img = cv2. imread("img4.jpg" )
+img = cv2. resize (img, (500,500))
+
+print (img. shape)
+
+// if we flip these digits in m, warpAffine will do changes accordingly
+m = np. float32([[1,10,100], [10,11,50]1)
+new = cv2. warpAffine(img, m, (500,500))
+
+
+
+

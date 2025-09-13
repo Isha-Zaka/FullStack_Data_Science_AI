@@ -299,3 +299,67 @@ hsv_img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 
 
 
+# Crop images
+
+# Crop: from y=50 to y=200 and x=100 to x=300   - to get the specific area of the image
+
+cropped_img = img[:200, ]   # from y,  i am saying from start to 200
+
+
+
+img[: , 200:]      # from x, from 200 to end
+
+
+#Creating white blank image:
+
+new_img = np.ones((500,500,3), np.uint8)*255
+cv2.imshow("wscube",new_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+# Creating black blank image:
+
+new_img = np.zeros((500,500,3), np.uint8)*255
+cv2.imshow("wscube",new_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+
+
+img = np.zeros ((500,500,3),np.uint8)*255     # here first creating a blank image
+
+cv2.namedWindow("colour").        # this will be window name
+
+
+# onchange function actually the changes but here we dont need it so 
+# we can craete a function wscube to pass here which do nothings.
+
+
+
+#   Color Picker project
+
+
+def wscube(x):
+  pass
+  
+
+cv2.createTrackbar("R", "colour", 0,255, wscube)    # these will create trackers 
+cV2.createTrackbar("G"', "colour", 0,255, wscube)  # 0 to 255 is a range
+cv2.createTrackbar("B" , "colour",0,255,wscube)
+
+while True:
+   cv2. imshow("colour" , img)
+   if cv2. waitkey(1) & Oxff == ord("p"):
+   break 
+   r = cv2.getTrackbarPos("R", "colour")      # getting the data on that trackbars
+   g = CV2.getTrackbarPos("G" , "colour")
+   b = cv2.getTrackbarPos("B", "colour")
+   img[:] = [b,g, r]
+   
+cv2.destroyAllWindows() 
+
+
+

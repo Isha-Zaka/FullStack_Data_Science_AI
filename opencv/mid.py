@@ -363,3 +363,42 @@ cv2.destroyAllWindows()
 
 
 
+
+
+
+# methods to rotate
+
+#Flip Image:
+img = cv2.fLip (img,1)# y axis
+img = cv2.fLip(img,0) # x axis
+
+img = cv2.flip(img,-1) # x,yaxis
+
+
+
+# rotate
+img = cv2.rotate(img, cv2. ROTATE_90_COUNTERCLOCKWISE)
+
+# you can rotate in 90 or 180 degree - different methods are available
+
+
+
+# Transpose
+img = cv2.transpose(img)
+
+
+
+# Making Video using device camera/webcam:
+cap = cv2.VideoCapture(0)
+while cap.isOpened():
+    r,frame = cap.read()
+    if r == True:
+        cv2. imshow("wscube", frame)
+        if cv2.waitkey(25) & Oxff == ord("p"):
+            break
+    else:
+         break
+         
+cap.release()
+cv2.destroyAllWindows()
+
